@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e5f3e2">
+  <meta name="description" content="Hormiguita, el jardín del embarazo de Aylin y Arturo en Spring, Texas. Información general: consulten siempre al médico.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Hormiguita">
+  <title>Hormiguita</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("hormiguita-theme-v1"); } catch (e) {}
+      var theme = q || saved;
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#10241c" : "#e5f3e2");
+    })();
+  </script>
+</head>
+<body>
+  <script>
+    (function () {
+      var h = (location.hash || "").replace("#", "");
+      var tabs = { inicio: 1, semana: 1, citas: 1, salud: 1, mas: 1, splash: 1 };
+      if (!h || h === "splash") document.body.classList.add("is-splash");
+      if (tabs[h] && h !== "splash") document.body.dataset.tab = h;
+    })();
+  </script>
+
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="assets/mascot.png" alt="" width="36" height="48">
+        <strong>Hormiguita</strong>
+      </div>
+      <button type="button" class="pill" id="ejemplo-pill">Ejemplo</button>
+    </header>
+
+    <main>
+      <section id="view-inicio" class="view" aria-labelledby="title-inicio">
+        <p class="kicker" id="kicker-inicio">Hola, Aylin · El jardín de Hormiguita</p>
+        <h1 class="display" id="title-inicio">Semana 6</h1>
+        <p class="week-extra" id="week-extra"></p>
+        <div class="hero">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-arc" id="ring-arc" cx="60" cy="60" r="50" stroke-dasharray="47.12 314.16"></circle>
+            </svg>
+            <img class="ring-fruit" id="ring-fruit" src="assets/fruits/lenteja.svg" alt="">
+          </div>
+          <div class="hero-side">
+            <button type="button" class="bubble" id="bubble-inicio">
+              <span id="bubble-inicio-text">¡Esta semana soy del tamaño de una lenteja!</span>
+            </button>
+            <img class="hero-mascot" id="mascot-inicio" src="assets/mascot.png" width="540" height="798" alt="Hormiguita saluda">
+          </div>
+        </div>
+        <h2 class="size-line" id="size-inicio">Hormiguita es del tamaño de <em>una lenteja</em></h2>
+        <div class="stats">
+          <div class="stat"><span id="label-fpp">FPP</span><strong id="stat-fpp">25 jul 2027</strong></div>
+          <div class="stat"><span id="label-days">Faltan</span><strong id="stat-days">238 días</strong></div>
+          <div class="stat"><span>Trimestre</span><strong id="stat-tri">1</strong></div>
+        </div>
+        <p class="fine" id="stat-note" hidden></p>
+        <article class="card note">
+          <h2>Nota de Hormiguita</h2>
+          <p id="nota">¡Hola! Esta semana soy del tamaño de una lenteja. Arturo, tú también puedes registrar cómo se siente Aylin.</p>
+        </article>
+        <div class="actions" style="margin-top:8px">
+          <button type="button" class="chip primary" id="go-sintoma">Síntoma</button>
+          <button type="button" class="chip" id="go-vitamina">Vitamina</button>
+          <button type="button" class="chip" id="go-peso">Peso</button>
+        </div>
+        <aside class="disclaimer">
+          <strong>Consulta a tu médico.</strong> Esta app acompaña, no sustituye la indicación de tu profesional de salud. Es información general: consulten siempre al médico.
+        </aside>
+      </section>
+
+      <section id="view-semana" class="view">
+        <p class="kicker" id="kicker-semana">Semana a semana · Contenido de ejemplo</p>
+        <h1 class="display long">El tamaño de Hormiguita</h1>
+        <div class="week-strip" id="week-strip" role="listbox" aria-label="Semanas"></div>
+        <div class="speak">
+          <img class="speak-mascot" id="mascot-semana" src="assets/mascot.png" width="540" height="798" alt="">
+          <button type="button" class="bubble" id="bubble-semana">
+            <span id="bubble-semana-text">¡Esta semana soy del tamaño de una lenteja!</span>
+          </button>
+        </div>
+        <article class="card story">
+          <img class="hero-fruit" id="story-fruit" src="assets/fruits/lenteja.svg" alt="">
+          <h2 class="semana-num" id="story-week">Semana 6</h2>
+          <h3 class="size-line" id="size-semana">Hormiguita es del tamaño de <em>una lenteja</em></h3>
+          <p id="story-text">En una semana temprana el embrión es muy pequeño. El tamaño es una comparación cotidiana, no una medida.</p>
+        </article>
+      </section>
+
+      <section id="view-citas" class="view">
+        <p class="kicker">Citas y estudios · Ejemplo de lo habitual</p>
+        <h1 class="display long">Por trimestre</h1>
+        <article class="card">
+          <p class="t-kicker">TRIMESTRE 1</p>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Por agendar</p>
+              <h3>Confirmación en sangre</h3>
+              <p>La prueba casera del 28 nov 2026 ya fue positiva. La confirmación la indica su médico.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Por agendar</p>
+              <h3>Primera cita prenatal</h3>
+              <p>Contenido de ejemplo. Aún no hay fecha.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Por agendar</p>
+              <h3>Estudios de primer trimestre</h3>
+              <p>Los pide el profesional de salud, cuando corresponda.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Cuando lo indiquen</p>
+              <h3>Ultrasonido de datación</h3>
+              <p>Sirve, entre otras cosas, para estimar la semana y la FPP.</p>
+            </div>
+          </div>
+        </article>
+        <aside class="disclaimer">
+          <strong>Consulta a tu médico.</strong> Esta app acompaña, no sustituye la indicación de tu profesional de salud. Es información general: consulten siempre al médico.
+        </aside>
+        <details class="more">
+          <summary>Trimestres 2 y 3, de ejemplo</summary>
+          <p class="help">Lo habitual en muchos embarazos. No son citas de Aylin y no hay fechas.</p>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Cuando lo indiquen</p>
+              <h3>Ecografía anatómica</h3>
+              <p>Suele comentarse entre las semanas 18 y 22. Lo confirma el médico.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Por agendar</p>
+              <h3>Prueba de glucosa</h3>
+              <p>Contenido de ejemplo. A menudo se habla de ella entre las semanas 24 y 28.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Cuando lo indiquen</p>
+              <h3>Vacuna Tdap</h3>
+              <p>Se conversa con el médico, con frecuencia al inicio del tercer trimestre.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Cuando lo indiquen</p>
+              <h3>Cultivo de estreptococo del grupo B</h3>
+              <p>Ejemplo de lo habitual hacia las últimas semanas.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div>
+              <p class="t-status">Por agendar</p>
+              <h3>Visitas más seguidas</h3>
+              <p>Aún no hay fechas. El ritmo lo marca quien las atiende.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="view-salud" class="view">
+        <p class="kicker" id="kicker-salud">Salud de Aylin · Registros de ejemplo</p>
+        <h1 class="display">Hoy</h1>
+        <article class="card" id="card-vitaminas">
+          <h2>Vitaminas</h2>
+          <p class="help">Se guardan en este teléfono (localStorage). Escríbele a Hormiguita o márcalas aquí.</p>
+          <label class="check">
+            <input type="checkbox" id="folic">
+            <span>Ácido fólico (ejemplo, si lo indica su médico)</span>
+          </label>
+        </article>
+        <article class="card" id="card-sintomas">
+          <h2 id="sintomas-title">Síntomas (ejemplo)</h2>
+          <div id="sintomas-ejemplo">
+            <p class="symptom-line"><strong>28 nov</strong> · Náuseas leves</p>
+            <p class="symptom-line"><strong>29 nov</strong> · Cansancio</p>
+            <p class="help" style="margin-top:8px">No son un registro real de Aylin; ilustran el formato.</p>
+          </div>
+          <div id="sintomas-reales"></div>
+          <button type="button" class="btn solid" id="add-sintoma">Añadir síntoma</button>
+        </article>
+        <article class="card" id="card-peso">
+          <h2 id="peso-title">Peso (ejemplo)</h2>
+          <p class="help" id="peso-help">Datos de ejemplo, no son el peso de Aylin.</p>
+          <div id="peso-ejemplo">
+            <div class="bar-row"><span>Ej. 1</span><span class="bar"><i style="--w:76%"></i></span><strong>60.0</strong></div>
+            <div class="bar-row"><span>Ej. 5</span><span class="bar"><i style="--w:90%"></i></span><strong>60.8</strong></div>
+          </div>
+          <div id="peso-reales"></div>
+          <button type="button" class="btn soft" id="add-peso">Añadir peso</button>
+        </article>
+        <p class="fine">Si algo les preocupa, llamen a su médico o a urgencias. Información general: consulten siempre al médico.</p>
+      </section>
+
+      <section id="view-mas" class="view">
+        <p class="kicker">Más · Pendientes, compras y avisos</p>
+        <h1 class="display">Pendientes</h1>
+        <article class="card">
+          <p class="help">Se pueden marcar y se guardan en este teléfono.</p>
+          <label class="check"><input type="checkbox" data-check="sangre"><span>Confirmar el embarazo en sangre</span></label>
+          <label class="check"><input type="checkbox" data-check="cita"><span>Agendar la primera cita prenatal</span></label>
+          <label class="check"><input type="checkbox" data-check="fum"><span>Anotar la fecha de última menstruación</span></label>
+          <label class="check"><input type="checkbox" data-check="vitaminas"><span>Comentar vitaminas con el médico</span></label>
+        </article>
+        <article class="card">
+          <h2>Compras para el bebé (USD, ejemplo)</h2>
+          <div class="bar-row"><span>Cuna</span><span class="bar"><i style="--w:92%"></i></span><strong>250</strong></div>
+          <div class="bar-row"><span>Pañales</span><span class="bar"><i class="ochre" style="--w:34%"></i></span><strong>80</strong></div>
+          <div class="bar-row"><span>Vitaminas</span><span class="bar"><i class="ochre" style="--w:14%"></i></span><strong>20</strong></div>
+          <p class="help" style="margin-top:8px"><strong>Total de ejemplo: 350 USD.</strong> Nada de esto está comprado.</p>
+        </article>
+        <article class="card" id="card-cobertura">
+          <h2>Cobertura y clínicas</h2>
+          <p>Cuando quieran, pueden anotar el nombre de su clínica y hablar con su seguro sobre la cobertura.</p>
+          <label class="field">Nombre de la clínica
+            <input id="clinica" type="text" maxlength="80" placeholder="Cuando la tengan" autocomplete="organization">
+          </label>
+          <p class="help" style="margin-top:10px">Parte de Spring está en el condado de Harris y parte en Montgomery. Harris Health atiende a quien vive en Harris. Estos enlaces son para orientarse; las reglas cambian.</p>
+          <div class="link-list">
+            <a href="https://www.yourtexasbenefits.com/" target="_blank" rel="noopener noreferrer">
+              <span><strong>YourTexasBenefits</strong><small>Solicitar Medicaid y CHIP Perinatal, o llamar al 2-1-1, opción 2</small></span>
+              <em>Abrir</em>
+            </a>
+            <a href="https://www.hhs.texas.gov/es/servicios/salud/medicaid-chip/programas-servicios-de-medicaid-chip/medicaid-para-mujeres-embarazadas-chip-perinatal" target="_blank" rel="noopener noreferrer">
+              <span><strong>Texas HHS</strong><small>Medicaid para embarazadas y CHIP Perinatal</small></span>
+              <em>Abrir</em>
+            </a>
+            <a href="https://www.healthcare.gov/es/quick-guide/dates-and-deadlines/" target="_blank" rel="noopener noreferrer">
+              <span><strong>HealthCare.gov</strong><small>Fechas del Marketplace para la cobertura de 2027</small></span>
+              <em>Abrir</em>
+            </a>
+            <a href="https://www.lonestarfamily.org/ob-gyn/" target="_blank" rel="noopener noreferrer">
+              <span><strong>Lone Star Family Health Center</strong><small>Obstetricia. Spring, 440 Rayford Rd, Suite 150. Conroe, 605 South Conroe Medical Drive. 936-539-4004</small></span>
+              <em>Abrir</em>
+            </a>
+            <a href="https://www.legacycommunityhealth.org/services/obgyn-maternity/" target="_blank" rel="noopener noreferrer">
+              <span><strong>Legacy Community Health</strong><small>Prenatal en el área de Houston. 832-548-5000</small></span>
+              <em>Abrir</em>
+            </a>
+            <a href="https://www.harrishealth.org/access-care/patient-eligibility" target="_blank" rel="noopener noreferrer">
+              <span><strong>Harris Health</strong><small>Elegibilidad, condado de Harris. 713-566-6509</small></span>
+              <em>Abrir</em>
+            </a>
+            <a href="https://findahealthcenter.hrsa.gov/" target="_blank" rel="noopener noreferrer">
+              <span><strong>HRSA</strong><small>Buscar un centro de salud comunitario</small></span>
+              <em>Abrir</em>
+            </a>
+          </div>
+          <p class="help" style="margin-top:10px">La inscripción del Marketplace para la cobertura de 2027 está abierta del 1 de noviembre de 2026 al 15 de enero de 2027. Si se inscriben el 15 de diciembre o antes, la cobertura puede empezar el 1 de enero. Entre el 16 de diciembre y el 15 de enero, normalmente empieza el 1 de febrero. Confirmen las fechas en HealthCare.gov.</p>
+          <p class="help" style="margin-top:8px">Si el trabajo ofrece un plan, pregunten a Recursos Humanos las fechas de inscripción y cómo se agrega a la familia. Información general: consulten siempre al médico.</p>
+        </article>
+        <article class="card" id="card-gastos">
+          <h2>Precios que ustedes anoten</h2>
+          <p class="help">En USD. Esta lista empieza vacía: no inventamos precios y no se mezcla con el ejemplo de arriba.</p>
+          <form id="gasto-form" class="stack-form">
+            <input name="item" type="text" maxlength="60" placeholder="Qué" required aria-label="Qué compraron">
+            <input name="usd" inputmode="decimal" placeholder="USD" required aria-label="Precio en USD">
+            <button class="btn solid" type="submit">Añadir precio real</button>
+          </form>
+          <div id="gasto-list"></div>
+        </article>
+        <article class="card" id="fum-card">
+          <h2>Fecha de última menstruación</h2>
+          <p class="help">Es el primer día de la última regla. Si no la saben, déjenla vacía: la semana y la fecha probable de parto se quedan como ejemplo. Cuando la anoten, la FPP se calcula sumando 280 días, con el calendario de Spring, Texas (America/Chicago).</p>
+          <label class="field">FUM
+            <input id="fum-input" type="date" autocomplete="off">
+          </label>
+          <p class="error" id="fum-error" hidden></p>
+          <p class="fine" id="fum-result"></p>
+          <button type="button" class="btn soft" id="fum-clear" hidden>Quitar fecha</button>
+        </article>
+        <article class="card" id="card-tema">
+          <h2>Apariencia</h2>
+          <div class="theme-row">
+            <button type="button" class="chip" id="theme-light">Clara</button>
+            <button type="button" class="chip" id="theme-dark">Oscura</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Secciones">
+      <button type="button" data-tab="inicio" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 5l8 6.2V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1v-8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Inicio
+      </button>
+      <button type="button" data-tab="semana">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Semana
+      </button>
+      <button type="button" data-tab="citas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Citas
+      </button>
+      <button type="button" data-tab="salud">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19s-7-4.2-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.8-7 9-7 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Salud
+      </button>
+      <button type="button" data-tab="mas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></g></svg>
+        Más
+      </button>
+    </nav>
+
+    <section class="splash" id="splash" aria-label="Hormiguita">
+      <img src="assets/mascot.png" width="540" height="798" alt="Hormiguita, mascota del jardín">
+      <h1>Hormiguita</h1>
+      <p>El jardín de Hormiguita</p>
+    </section>
+  </div>
+
+  <dialog class="sheet" id="sheet">
+    <form id="sheet-form">
+      <h2 id="sheet-title">Añadir</h2>
+      <div id="sheet-fields"></div>
+      <p class="error" id="sheet-error" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn soft" id="sheet-cancel">Cancelar</button>
+        <button type="submit" class="btn solid">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">Hormiguita necesita JavaScript para calcular la semana y guardar las listas en este teléfono.</p>
+  </noscript>
+  <script src="js/weeks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

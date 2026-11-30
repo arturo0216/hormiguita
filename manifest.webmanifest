@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Hormiguita",
+  "short_name": "Hormiguita",
+  "description": "El jardín de Hormiguita. Acompañamiento del embarazo para Aylin y Arturo, en Spring, Texas.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e5f3e2",
+  "theme_color": "#e5f3e2",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
