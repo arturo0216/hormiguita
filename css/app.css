@@ -1056,3 +1056,8 @@ body.is-splash .tabbar { display: none !important; }
 .hero-mascot { width: 96px; height: auto; max-height: 142px; object-fit: contain; flex: none; align-self: center; margin: 4px 0 0; }
 .speak-mascot { width: 88px; height: auto; max-height: 130px; object-fit: contain; flex: none; align-self: center; }
 .splash img { width: min(210px, 56vw); height: auto; max-height: 42vh; object-fit: contain; flex: none; }
+
+/* A11y fixes (Designer review v3) */
+html[data-theme="dark"] .btn.solid, html[data-theme="dark"] .chip.primary { background: #187a48; }
+html:not([data-theme="dark"]) .kicker { color: #2f6243; }
+label.check { min-height: 44px; display: flex; align-items: center; }

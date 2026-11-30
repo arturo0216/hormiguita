@@ -1,6 +1,6 @@
 /* Hormiguita — caché del cascarón. Las rutas son relativas al script
    para que el alcance funcione en un subdirectorio (GitHub Pages). */
-const CACHE = "hormiguita-shell-v3";
+const CACHE = "hormiguita-shell-v4";
 const ASSETS = [
   './',
   './index.html',
